@@ -178,7 +178,7 @@ Cada camada conversa com a camada imediatamente abaixo. O `uploadMiddleware` só
 
 | Aspecto               | Convenção                                                                                                                              |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Rotas                 | `/api/auth/*` e `/api/anuncios`, listadas na [seção 11 do README](../../README.md#11-endpoints-da-api).                                 |
+| Rotas                 | `/api/auth/*` e `/api/anuncios`, listadas na [seção 11 do README](../../README.md#12-endpoints-da-api).                                 |
 | Formato               | JSON. A criação de anúncio aceita `multipart/form-data`, com as fotos no campo `fotos` (seção 5.4).                                    |
 | Autenticação          | Cabeçalho `Authorization: Bearer <token>`, com JWT válido por 24 horas e assinado com o `JWT_SECRET` do `.env` (ADR-02).               |
 | Leitura pública       | `GET /api/anuncios` e `GET /api/anuncios/:id` não exigem token e expõem do autor apenas `id` e `nome` (`RN-04`). O e-mail do autor sai só por `GET /api/anuncios/:id/contato`, que exige token (ADR-09).                        |

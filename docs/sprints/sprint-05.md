@@ -15,7 +15,7 @@ O acoplamento e a baixa extensibilidade da lógica de validação de anúncios d
 
 **Objetivo planejado:** Refatorar a camada de validação de anúncios do Back-End aplicando o padrão de projeto comportamental *Chain of Responsibility*, isolando cada regra em handlers desacoplados e encadeados via `AnuncioValidationChain.js`. Atualizar o guia de padrões (`docs/padroes/padroes-de-projeto.md`), registrar a decisão na **ADR-04** (`.harness/adr/README.md`), atualizar os diagramas de classe UML (seção 3.3 de `docs/modelagem/modelagem.md`) e validar a inexistência de regressões por meio de testes antes e depois da refatoração.
 
-**Resultado efetivamente alcançado:** A refatoração foi implementada com sucesso com a criação da classe base `ValidationHandler`, handlers concretos (`CamposObrigatoriosHandler`, `CategoriaEStatusHandler`, `FotosHandler`, `RegraLGPDHandler`) e a corrente `AnuncioValidationChain`. O `AnuncioService.js` foi simplificado para delegar a validação a essa corrente. Todos os artefatos de documentação e ADR-04 foram integrados à `main` (PR #37 - Commit `9fdc5b3` e PR #38 - Commit `e2eaea6`). Os relatórios de testes comprovaram 100% de aprovação nos 12 cenários de validação sem regressão.
+**Resultado efetivamente alcançado:** A refatoração foi implementada com sucesso com a criação da classe base `ValidationHandler`, handlers concretos (`CamposObrigatoriosHandler`, `CategoriaEStatusHandler`, `FotosHandler`, `RegraLGPDHandler`) e a corrente `AnuncioValidationChain`. O `AnuncioService.js` foi simplificado para delegar a validação a essa corrente. Todos os artefatos de documentação e ADR-04 foram integrados à `main` (PR #37 - Commit `9fde5b3` e PR #38 - Commit `e2eaea6`). Os relatórios de testes comprovaram 100% de aprovação nos 12 cenários de validação sem regressão.
 
 ## 3. Checklist do artefato central — 0,75 ponto
 
@@ -92,7 +92,7 @@ Se qualquer handler identificar uma violação, ele interrompe a corrente e lan�
 | :--- | :--- | :--- |
 | Issue | [#29](https://github.com/Matheus-Castro-Paula/Radar-UFLA/issues/29) | Registro da refatoração de validações com Chain of Responsibility. |
 | Pull Request | [PR #37](https://github.com/Matheus-Castro-Paula/Radar-UFLA/pull/37), [PR #38](https://github.com/Matheus-Castro-Paula/Radar-UFLA/pull/38) | PR #37 (Docs/ADR-04/UML) e PR #38 (Implementação técnica do padrão). |
-| Commit | [9fdc5b3](https://github.com/Matheus-Castro-Paula/Radar-UFLA/commit/9fdc5b3), [e2eaea6](https://github.com/Matheus-Castro-Paula/Radar-UFLA/commit/e2eaea6) | Commits de merge dos PRs #37 e #38 na branch `main`. |
+| Commit | [9fde5b3](https://github.com/Matheus-Castro-Paula/Radar-UFLA/commit/9fde5b3), [e2eaea6](https://github.com/Matheus-Castro-Paula/Radar-UFLA/commit/e2eaea6) | Commits de merge dos PRs #37 e #38 na branch `main`. |
 | Código/arquivo | [AnuncioValidationChain.js](../../API/Back-End/src/services/validations/AnuncioValidationChain.js), [ValidationHandler.js](../../API/Back-End/src/services/validations/ValidationHandler.js) | Implementação da classe base e montagem da corrente de validação. |
 | Teste/captura/relatório | [sprint-05-validacoes-depois.txt](evidencias/sprint-05-validacoes-depois.txt), [padroes-de-projeto.md](../padroes/padroes-de-projeto.md) | Relatório comprobatório dos 12 cenários de teste validados e documento de padrões. |
 

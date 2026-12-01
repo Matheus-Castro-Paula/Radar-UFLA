@@ -95,7 +95,7 @@ Consolidação da infraestrutura de implantação containerizada e da pipeline d
 | :--- | :--- | :--- |
 | Issue | [#40](https://github.com/Matheus-Castro-Paula/Radar-UFLA/issues/40) | Registro da tarefa de documentação da Arquitetura Global. |
 | Pull Request | [PR #45](https://github.com/Matheus-Castro-Paula/Radar-UFLA/pull/45) | Consolidação dos documentos de arquitetura, requisitos, README, backlog e relatório. |
-| Commit | [b1a2c3d](https://github.com/Matheus-Castro-Paula/Radar-UFLA/commit/b1a2c3d) | Commit de atualização dos artefatos da Sprint 6 na branch `docs/sprint-06`. |
+| Commit | [05135e9](https://github.com/Matheus-Castro-Paula/Radar-UFLA/commit/05135e9) | Commit do relatório da Sprint 6 e dos débitos `M-08` a `M-14` no backlog. |
 | Código/arquivo | [docker-compose.yml](https://github.com/Matheus-Castro-Paula/Radar-UFLA/blob/sprint-06/API/Back-End/docker-compose.yml), [arquitetura.md](https://github.com/Matheus-Castro-Paula/Radar-UFLA/blob/sprint-06/docs/arquitetura/arquitetura.md) | Orquestração Docker Compose e especificação técnica da arquitetura. |
 | Teste/captura/relatório | [sprint-06.md](https://github.com/Matheus-Castro-Paula/Radar-UFLA/blob/sprint-06/docs/sprints/sprint-06.md), [decisoes-de-projeto.md](https://github.com/Matheus-Castro-Paula/Radar-UFLA/blob/sprint-06/docs/projeto/decisoes-de-projeto.md) | Relatório final da Sprint 6 e registro da ADR-08. |
 
