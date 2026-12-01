@@ -4,7 +4,7 @@
 
 **Convenção de identificadores:** este documento usa os mesmos IDs de `requisitos.md` (`RF-01`, `RNF-03`, `RN-04`, `US-01`). As Issues citadas são as do [`backlog-produto.md`](../backlog-produto.md).
 
-**Legenda de situação dos fluxos:** OK implementado no código · WAR modelado, implementação planejada (Issue indicada).
+**Legenda de situação dos fluxos:** OK implementado no código · Parcial implementado em parte · WAR modelado, sem implementação (trabalho futuro).
 
 ## 1. Modelos selecionados
 
@@ -74,16 +74,16 @@ flowchart LR
 - O Administrador também acessa `Gerenciar meus anúncios` porque a `RN-02` permite que o criador **ou** o administrador editem ou encerrem um anúncio.
 - O ator "Membro" é especialização do "Visitante": herda tudo que o visitante faz (consultar e pesquisar) e acrescenta as ações autenticadas.
 
-| Caso de uso                     | Requisito        | Situação                                                            |
-| ------------------------------- | ---------------- | ------------------------------------------------------------------- |
-| Consultar vitrine               | `RF-04`          | OK Layout estático em `index.html`/`app.js`; ainda sem dados da API |
-| Filtrar e pesquisar             | `RF-05`, `RF-06` | WAR Issue #8                                                         |
-| Cadastrar-se / Autenticar-se    | `RF-01`          | OK Issue #4                                                         |
-| Publicar anúncio / Enviar fotos | `RF-07`, `RF-08` | WAR Issues #6, #7, #10, #11                                          |
-| Gerenciar meus anúncios         | `RF-03`, `RF-09` | WAR Issue #11                                                        |
-| Comentar em anúncio             | `RF-10`          | WAR (modelo de dados pronto)                                         |
-| Denunciar / Moderar             | `RF-12`          | WAR Issue #14                                                        |
-| Gerir categorias e locais       | `RF-11`          | WAR Issue #9                                                         |
+| Caso de uso                     | Requisito        | Situação                                                                                              |
+| ------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
+| Consultar vitrine               | `RF-04`          | OK Vitrine com dados da API e modal de detalhes                                                       |
+| Filtrar e pesquisar             | `RF-05`, `RF-06` | Parcial: busca e filtros no navegador, sem filtro por período e sem ignorar acentos                   |
+| Cadastrar-se / Autenticar-se    | `RF-01`          | OK Issue #4                                                                                           |
+| Publicar anúncio / Enviar fotos | `RF-07`, `RF-08` | OK Issues #6, #7, #10, #11                                                                            |
+| Gerenciar meus anúncios         | `RF-03`, `RF-09` | Parcial: editar, resolver e excluir o próprio anúncio (`RF-09`); sem a tela "Meus anúncios" (`RF-03`) |
+| Comentar em anúncio             | `RF-10`          | WAR Trabalho futuro (modelo de dados pronto)                                                          |
+| Denunciar / Moderar             | `RF-12`          | WAR Trabalho futuro (Issue #14)                                                                       |
+| Gerir categorias e locais       | `RF-11`          | WAR Trabalho futuro (Issue #9)                                                                        |
 
 ### 2.2 Diagrama de Sequência: Cadastro, Login e Perfil (OK implementado)
 
@@ -545,3 +545,4 @@ A modelagem revelou lacunas entre requisitos, modelos e código. Cada item deve 
 | Sprint 6 | Classes 3.1 e ER 3.2: `data_ocorrencia` em `ANUNCIO`, `mime_type` e `tamanho_bytes` em `FOTO_ANUNCIO`; matriz e correspondência com o código atualizadas | Migrations da PR #46 | [`sprint-06-docker-migrations.txt`](../sprints/evidencias/sprint-06-docker-migrations.txt) |
 | Sprint 8 | Sequência 2.3 e Classes 3.3 com o `DataOcorrenciaHandler`; Classes 3.1 e ER 3.2 com `tipo_usuario` e `telefone`; `RF-10` marcado como não implementado; refinamento 2 atualizado | Alinhar os modelos à versão implementada (validação de data da Sprint 7 e migration da Sprint 5) | [`AnuncioValidationChain.js`](../../API/Back-End/src/services/validations/AnuncioValidationChain.js), [`evidencias-testes.md`](../testes/evidencias-testes.md) |
 | Sprint 8 | Sequência 2.3 e Classes 3.3 com o `DescricaoHandler`; nova Sequência 2.4 (detalhes e contato do autor); rota `contato` e `contatoDoAutor` no diagrama 3.3 | Funcionalidades do PR #70 (`RF-04`, `RF-07`, `RN-04`) | PR [#70](https://github.com/Matheus-Castro-Paula/Radar-UFLA/pull/70), [`DescricaoHandler.js`](../../API/Back-End/src/services/validations/DescricaoHandler.js) |
+| Entrega final | Tabela 2.1 dos casos de uso com a situação final: OK, Parcial ou trabalho futuro | A tabela ainda mostrava a situação anterior à implementação dos fluxos | [`evidencias-testes.md`](../testes/evidencias-testes.md) |

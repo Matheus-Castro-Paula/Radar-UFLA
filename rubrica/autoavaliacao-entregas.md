@@ -36,16 +36,16 @@ Avaliação do próprio grupo sobre cada sprint, segundo as quatro dimensões da
 | Issues encerradas ou justificadas | GitHub Project | Responsável: PO |
 | Tag `sprint-08` e preparação da `versao-final` | Repositório | Criada pelo Tech Lead após o merge dos PRs |
 
-## 3. Entrega final (preparação)
+## 3. Entrega final
 
 | Item da seção 12.1 | Situação |
 | --- | --- |
-| README com problema, solução, integrantes, tecnologias e execução | Atualizado na Sprint 8; falta o link do vídeo |
+| README com problema, solução, integrantes, tecnologias e execução | Atualizado, com os links do vídeo e dos slides (seções 1, 9 e 15) |
 | Código-fonte da aplicação web | Presente em `API/` |
 | Documentação de requisitos, modelagem, projeto, padrões, arquitetura e testes | Presente e alinhada na Sprint 8 |
 | Backlog final e documentação das 8 sprints | `sprint-01.md` a `sprint-08.md` |
 | Evidências de testes | [`docs/testes/evidencias/`](../docs/testes/evidencias/) |
 | Registro do uso de IA | [`docs/uso-de-ia.md`](../docs/uso-de-ia.md) |
-| Slides em `docs/apresentacao/` | A fazer até 30/11/2026 |
-| Link do vídeo no README | A fazer até 30/11/2026 |
+| Slides em `docs/apresentacao/` | Entregues: [`radar-ufla-apresentacao-final.pdf`](../docs/apresentacao/radar-ufla-apresentacao-final.pdf) e [roteiro](../docs/apresentacao/roteiro-apresentacao.md) |
+| Link do vídeo no README | Entregue: [vídeo no YouTube](https://youtu.be/gRtS06lJZq0), na seção 1 do README |
 | Limitações e pendências | [`evidencias-testes.md`](../docs/testes/evidencias-testes.md), seções 4.3 e 5 |
