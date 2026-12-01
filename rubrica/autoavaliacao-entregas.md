@@ -46,6 +46,6 @@ Avaliação do próprio grupo sobre cada sprint, segundo as quatro dimensões da
 | Backlog final e documentação das 8 sprints | `sprint-01.md` a `sprint-08.md` |
 | Evidências de testes | [`docs/testes/evidencias/`](../docs/testes/evidencias/) |
 | Registro do uso de IA | [`docs/uso-de-ia.md`](../docs/uso-de-ia.md) |
-| Slides em `docs/apresentacao/` | Entregues: [`radar-ufla-apresentacao-final.pdf`](../docs/apresentacao/radar-ufla-apresentacao-final.pdf) e [roteiro](../docs/apresentacao/roteiro-apresentacao.md) |
+| Slides em `docs/apresentacao/` | Entregues: [`radar-ufla-apresentacao-final.pdf`](../docs/apresentacao/radar-ufla-apresentacao-final.pdf) |
 | Link do vídeo no README | Entregue: [vídeo no YouTube](https://youtu.be/gRtS06lJZq0), na seção 1 do README |
 | Limitações e pendências | [`evidencias-testes.md`](../docs/testes/evidencias-testes.md), seções 4.3 e 5 |

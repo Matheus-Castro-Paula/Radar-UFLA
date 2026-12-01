@@ -142,7 +142,7 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 │       ├── registro.html
 │       └── styles.css
 ├── docs/
-│   ├── apresentacao/                # Slides da apresentação final (PDF) e roteiro do vídeo
+│   ├── apresentacao/                # Slides da apresentação final (PDF)
 │   ├── arquitetura/
 │   ├── imagens/                     # Capturas de tela da aplicação
 │   ├── modelagem/
@@ -189,7 +189,6 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 - [Documentação das sprints](docs/sprints/)
 - [Registro de uso de IA](docs/uso-de-ia.md)
 - [Slides da apresentação final (PDF)](docs/apresentacao/radar-ufla-apresentacao-final.pdf)
-- [Roteiro do vídeo](docs/apresentacao/roteiro-apresentacao.md)
 - [Vídeo da apresentação final (YouTube)](https://youtu.be/gRtS06lJZq0)
 
 ## 10. Execução da aplicação
@@ -312,6 +311,5 @@ O repositório está consolidado na tag [`versao-final`](https://github.com/Math
 | --- | --- |
 | Vídeo da apresentação final | [YouTube](https://youtu.be/gRtS06lJZq0) |
 | Slides em PDF | [`docs/apresentacao/radar-ufla-apresentacao-final.pdf`](docs/apresentacao/radar-ufla-apresentacao-final.pdf) |
-| Roteiro do vídeo | [`docs/apresentacao/roteiro-apresentacao.md`](docs/apresentacao/roteiro-apresentacao.md) |
 | Relatório final de testes | [`docs/testes/evidencias-testes.md`](docs/testes/evidencias-testes.md) |
 | Registro de uso de IA | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
