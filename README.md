@@ -108,6 +108,8 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 
 ```text
 .
+├── .github/
+│   └── ISSUE_TEMPLATE/              # Modelos de Issue (tarefa e defeito)
 ├── API/
 │   ├── Back-End/
 │   │   ├── src/
@@ -163,6 +165,16 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 │   └── autoavaliacao-entregas.md
 └── README.md
 ```
+
+**Equivalências com a estrutura mínima do Trabalho Prático (Apêndice A):**
+
+| Estrutura mínima | Neste repositório |
+| --- | --- |
+| `src/` | `API/Back-End/src/` (API) |
+| `public/` | `API/Front-End/` (páginas da aplicação) |
+| `tests/` | `API/Back-End/tests/` |
+| `docs/modelagem/imagens/` | Não usada: os diagramas são escritos em Mermaid dentro de `modelagem.md`, e o GitHub os desenha na própria página. As capturas de tela ficam em `docs/imagens/` e nas pastas `evidencias/`. |
+| `.github/workflows/` | Não usada: a suíte roda em contêiner com `npm run test:docker` (seção 11). |
 
 ## 8. Tecnologias utilizadas
 
