@@ -12,7 +12,8 @@
 | Professor                   | Prof. Johnatan Oliveira                                                          |
 | Link do GitHub Project      | [Radar UFLA - Backlog](https://github.com/users/Matheus-Castro-Paula/projects/2) |
 | Link da aplicação publicada | Não publicada; execução local pelo Docker (seção 10)                             |
-| Link do vídeo final         | A publicar no YouTube até 30/11/2026                                              |
+| Link do vídeo final         | [Apresentação final no YouTube](https://youtu.be/gRtS06lJZq0)                    |
+| Slides da apresentação      | [Slides em PDF](docs/apresentacao/radar-ufla-apresentacao-final.pdf)             |
 
 ### Integrantes
 
@@ -112,18 +113,19 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 │   │   ├── src/
 │   │   │   ├── config/              # Configuração do Sequelize (config.js) e Multer (upload.js)
 │   │   │   ├── controllers/         # Controllers da API
-│   │   │   ├── middlewares/         # authMiddleware.js (verificação do JWT)
+│   │   │   ├── middlewares/         # authMiddleware.js (JWT) e uploadMiddleware.js (Multer)
 │   │   │   ├── migrations/          # usuarios, anuncio, foto_anuncio, comentario
 │   │   │   ├── models/              # Models Sequelize e associações
 │   │   │   ├── routes/              # authRoutes.js, anuncioRoutes.js
 │   │   │   ├── seeders/             # Usuário de demonstração
-│   │   │   ├── services/            # Regras de negócio (AnuncioService.js, MidiaStorage.js)
-│   │   │   ├── validations/         # Cadeia de validação (DataOcorrenciaHandler, FotosHandler, RegraLGPDHandler)
+│   │   │   ├── services/            # Regras de negócio (AnuncioService.js, MidiaStorage.js, RegraNegocioError.js)
+│   │   │   │   └── validations/     # Cadeia de validação (AnuncioValidationChain e 6 handlers, entre eles o RegraLGPDHandler)
 │   │   │   └── server.js
 │   │   ├── tests/
 │   │   │   ├── ambiente/            # Configuração e instruções do ambiente isolado de testes
-│   │   │   ├── anuncios.test.js     # Suíte de integração de anúncios, upload, LGPD e regressões (23 testes)
-│   │   │   ├── autenticacao.test.js # Suíte de integração de cadastro, login e JWT (8 testes)
+│   │   │   ├── fixtures/            # Dados e arquivos fictícios usados nos testes
+│   │   │   ├── anuncios.test.js     # Suíte de integração de anúncios, upload, LGPD e regressões (51 testes)
+│   │   │   ├── autenticacao.test.js # Suíte de integração de cadastro, login e JWT (9 testes)
 │   │   │   └── helpers.js           # Utilitários de isolamento e limpeza da suíte
 │   │   ├── .env.example
 │   │   ├── .sequelizerc
@@ -135,11 +137,14 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 │       ├── app.js
 │       ├── index.html
 │       ├── login.html
+│       ├── privacidade.html
 │       ├── publicar.html
 │       ├── registro.html
 │       └── styles.css
 ├── docs/
+│   ├── apresentacao/                # Slides da apresentação final (PDF) e roteiro do vídeo
 │   ├── arquitetura/
+│   ├── imagens/                     # Capturas de tela da aplicação
 │   ├── modelagem/
 │   ├── padroes/
 │   ├── projeto/
@@ -149,7 +154,8 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 │   │   └── sprint-01.md ... sprint-08.md
 │   ├── testes/
 │   │   ├── evidencias/              # Logs da suíte automatizada e capturas dos testes manuais
-│   │   └── plano-de-testes.md       # Plano de testes e matriz de rastreabilidade (CT-01 a CT-13)
+│   │   ├── evidencias-testes.md     # Relatório final dos testes
+│   │   └── plano-de-testes.md       # Plano de testes e matriz de rastreabilidade (CT-01 a CT-14)
 │   ├── backlog-produto.md
 │   ├── uso-de-ia.md
 │   └── visao-geral.md
@@ -174,9 +180,17 @@ Situação final, confrontada com os testes em [`evidencias-testes.md`](docs/tes
 - [Backlog do produto](docs/backlog-produto.md)
 - [Requisitos](docs/requisitos/requisitos.md)
 - [Modelagem e matriz de rastreabilidade](docs/modelagem/modelagem.md)
+- [Arquitetura](docs/arquitetura/arquitetura.md)
+- [Decisões de projeto (ADR-01 a ADR-09)](docs/projeto/decisoes-de-projeto.md)
+- [Padrões de projeto](docs/padroes/padroes-de-projeto.md)
 - [Plano de testes e matriz de rastreabilidade](docs/testes/plano-de-testes.md)
+- [Relatório final de testes](docs/testes/evidencias-testes.md)
 - [Evidências de execução de testes](docs/testes/evidencias/)
 - [Documentação das sprints](docs/sprints/)
+- [Registro de uso de IA](docs/uso-de-ia.md)
+- [Slides da apresentação final (PDF)](docs/apresentacao/radar-ufla-apresentacao-final.pdf)
+- [Roteiro do vídeo](docs/apresentacao/roteiro-apresentacao.md)
+- [Vídeo da apresentação final (YouTube)](https://youtu.be/gRtS06lJZq0)
 
 ## 10. Execução da aplicação
 
@@ -241,7 +255,7 @@ Pré-requisitos: [Git](https://git-scm.com/), [Docker](https://www.docker.com/) 
 
 ## 11. Execução dos testes automatizados
 
-A suíte de integração (`Jest` + `Supertest`) roda em um contêiner isolado, com banco `radar_ufla_test` em memória, sem tocar no banco de desenvolvimento. Cobre os casos `CT-01` a `CT-13` do [plano de testes](docs/testes/plano-de-testes.md) e as correções da Sprint 8.
+A suíte de integração (`Jest` + `Supertest`) roda em um contêiner isolado, com banco `radar_ufla_test` em memória, sem tocar no banco de desenvolvimento. Cobre os casos `CT-01` a `CT-14` do [plano de testes](docs/testes/plano-de-testes.md), exceto o `CT-12`, que é o roteiro manual de interface, e as correções da Sprint 8.
 
 Na pasta `API/Back-End`, com `DB_TEST_PASSWORD` no `.env`:
 
@@ -292,4 +306,12 @@ A tabela central desse vínculo é mantida em `docs/backlog-produto.md`, `docs/r
 
 ## 15. Entrega final
 
-Até 30/11/2026, o repositório estará consolidado na tag `versao-final` contendo código-fonte completo, instruções de execução, gravações demonstrativas e todos os artefatos de documentação atualizados.
+O repositório está consolidado na tag [`versao-final`](https://github.com/Matheus-Castro-Paula/Radar-UFLA/tree/versao-final), com o código-fonte, as instruções de execução e a documentação atualizada.
+
+| Artefato | Link |
+| --- | --- |
+| Vídeo da apresentação final | [YouTube](https://youtu.be/gRtS06lJZq0) |
+| Slides em PDF | [`docs/apresentacao/radar-ufla-apresentacao-final.pdf`](docs/apresentacao/radar-ufla-apresentacao-final.pdf) |
+| Roteiro do vídeo | [`docs/apresentacao/roteiro-apresentacao.md`](docs/apresentacao/roteiro-apresentacao.md) |
+| Relatório final de testes | [`docs/testes/evidencias-testes.md`](docs/testes/evidencias-testes.md) |
+| Registro de uso de IA | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
