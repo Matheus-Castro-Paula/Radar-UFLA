@@ -2,7 +2,7 @@
 
 ## 1. Link do GitHub Project
 
-[Project](https://github.com/Matheus-Castro-Paula/Radar-UFLA/projects/2)
+[Project](https://github.com/users/Matheus-Castro-Paula/projects/2)
 
 ## 2. Campos obrigatórios no Project
 
